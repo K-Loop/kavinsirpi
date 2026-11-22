@@ -15,7 +15,7 @@ export const STUDIO_CONFIG = {
   // Contact details (Dynamically read from .env)
   displayPhone: env.VITE_DISPLAY_PHONE || "+91 96882 40799",
   rawPhone: env.VITE_RAW_PHONE || "+919688240799",
-  whatsappNumber: env.VITE_WHATSAPP_NUMBER || "919688240799",
+  whatsappNumber: env.VITE_WHATSAPP_NUMBER || "918825741699",
 
   // WhatsApp prefilled enquiry messages
   whatsappDefaultMessage:
