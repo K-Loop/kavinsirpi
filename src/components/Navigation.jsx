@@ -1,10 +1,8 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { STUDIO_CONFIG, getWhatsAppUrl, getPhoneUrl } from '../config/studioInfo';
-import { useTheme } from '../context/ThemeContext';
-import { Menu, X, Phone, MessageCircle } from 'lucide-react';
+import { STUDIO_CONFIG, getPhoneUrl } from '../config/studioInfo';
+import { Menu, X, Phone } from 'lucide-react';
 
 export default function Navigation() {
-  const { theme } = useTheme();
   const [isScrolled, setIsScrolled] = useState(false);
   const [isVisible, setIsVisible] = useState(true);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
@@ -79,7 +77,7 @@ export default function Navigation() {
           ))}
         </nav>
 
-        {/* Quick Contact Actions (Desktop) */}
+        {/* Quick Contact Action (Desktop) */}
         <div className="hidden md:flex items-center gap-3">
           <a
             href={getPhoneUrl()}
@@ -88,17 +86,6 @@ export default function Navigation() {
           >
             <Phone className="w-3.5 h-3.5 text-[#d48b4e]" />
             <span className="text-[11px]">{STUDIO_CONFIG.displayPhone}</span>
-          </a>
-
-          <a
-            href={getWhatsAppUrl()}
-            target="_blank"
-            rel="noopener noreferrer"
-            style={{ backgroundColor: theme.accent }}
-            className="flex items-center gap-2 hover:brightness-110 text-[#0b0b0e] font-semibold text-xs tracking-[0.16em] uppercase px-4 py-2 rounded-full transition-all duration-300 shadow-md hover:shadow-lg"
-          >
-            <MessageCircle className="w-3.5 h-3.5 fill-[#0b0b0e]" />
-            <span>Enquire</span>
           </a>
         </div>
 
@@ -137,16 +124,6 @@ export default function Navigation() {
             >
               <Phone className="w-4 h-4 text-[#d48b4e]" />
               <span>Call: {STUDIO_CONFIG.displayPhone}</span>
-            </a>
-            <a
-              href={getWhatsAppUrl()}
-              target="_blank"
-              rel="noopener noreferrer"
-              style={{ backgroundColor: theme.accent }}
-              className="w-full sm:w-auto flex items-center justify-center gap-2 text-[#0b0b0e] font-semibold text-xs tracking-widest uppercase px-6 py-2.5 rounded-full"
-            >
-              <MessageCircle className="w-4 h-4" />
-              <span>WhatsApp Chat</span>
             </a>
           </div>
         </div>

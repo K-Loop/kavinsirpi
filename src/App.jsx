@@ -6,7 +6,6 @@ import Navigation from './components/Navigation';
 import ArtworkGallery from './components/ArtworkGallery';
 import AboutArtist from './components/AboutArtist';
 import Footer from './components/Footer';
-import WhatsAppFloatingButton from './components/WhatsAppFloatingButton';
 import PaletteSwitcher from './components/PaletteSwitcher';
 import AdminPortal from './components/admin/AdminPortal';
 
@@ -45,7 +44,6 @@ function AppContent() {
 
       <Footer />
       <PaletteSwitcher />
-      <WhatsAppFloatingButton />
     </div>
   );
 }

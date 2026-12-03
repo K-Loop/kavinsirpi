@@ -1,7 +1,7 @@
 import React from 'react';
-import { STUDIO_CONFIG, getPhoneUrl, getWhatsAppUrl } from '../config/studioInfo';
+import { STUDIO_CONFIG, getPhoneUrl } from '../config/studioInfo';
 import { useTheme } from '../context/ThemeContext';
-import { Phone, MessageCircle, User } from 'lucide-react';
+import { Phone, User } from 'lucide-react';
 
 export default function AboutArtist() {
   const { theme } = useTheme();
@@ -61,24 +61,14 @@ export default function AboutArtist() {
               </p>
             </div>
 
-            {/* Direct Connect Buttons */}
+            {/* Direct Call Action */}
             <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-3">
               <a
-                href={getWhatsAppUrl("Hello Kavin Sirpi, I would like to discuss a custom cement relief sculpture commission.")}
-                target="_blank"
-                rel="noopener noreferrer"
+                href={getPhoneUrl()}
                 style={{ backgroundColor: theme.accent }}
                 className="inline-flex items-center justify-center gap-2 hover:brightness-110 text-[#0b0b0e] font-semibold text-xs tracking-[0.2em] uppercase px-6 py-3.5 rounded-full transition-all duration-300 shadow-lg"
               >
-                <MessageCircle className="w-4 h-4 fill-[#0b0b0e]" />
-                <span>Speak on WhatsApp</span>
-              </a>
-
-              <a
-                href={getPhoneUrl()}
-                className="inline-flex items-center justify-center gap-2 border border-[#2e2c38] hover:border-[#d48b4e] text-[#ded3c1] hover:text-[#fbf8f3] font-medium text-xs tracking-[0.2em] uppercase px-6 py-3.5 rounded-full transition-all duration-300"
-              >
-                <Phone className="w-4 h-4" style={{ color: theme.accent }} />
+                <Phone className="w-4 h-4" />
                 <span>Call {STUDIO_CONFIG.displayPhone}</span>
               </a>
             </div>

@@ -1,7 +1,7 @@
 import React from 'react';
-import { STUDIO_CONFIG, getPhoneUrl, getWhatsAppUrl } from '../config/studioInfo';
+import { STUDIO_CONFIG, getPhoneUrl } from '../config/studioInfo';
 import { useTheme } from '../context/ThemeContext';
-import { ArrowUp, Phone, MessageCircle } from 'lucide-react';
+import { ArrowUp, Phone } from 'lucide-react';
 
 export default function Footer() {
   const { theme } = useTheme();
@@ -79,16 +79,6 @@ export default function Footer() {
               >
                 <Phone className="w-4 h-4" style={{ color: theme.accent }} />
                 <span>{STUDIO_CONFIG.displayPhone}</span>
-              </a>
-
-              <a
-                href={getWhatsAppUrl()}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center gap-2.5 text-xs text-[#eee7dc] hover:text-[#fbf8f3] transition-colors"
-              >
-                <MessageCircle className="w-4 h-4" style={{ color: theme.accent }} />
-                <span>WhatsApp Instant Inquiry</span>
               </a>
             </div>
 

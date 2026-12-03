@@ -1,7 +1,6 @@
 import React, { useEffect, useCallback, useRef } from 'react';
 import { createPortal } from 'react-dom';
-import { X, ChevronLeft, ChevronRight, MessageCircle } from 'lucide-react';
-import { getWhatsAppUrl } from '../config/studioInfo';
+import { X, ChevronLeft, ChevronRight } from 'lucide-react';
 import { useTheme } from '../context/ThemeContext';
 
 export default function ProjectLightbox({
@@ -86,7 +85,6 @@ export default function ProjectLightbox({
 
   const totalCount = allArtworks.length > 0 ? allArtworks.length : 1;
   const currentNum = (currentIndex !== null && currentIndex !== undefined) ? currentIndex + 1 : 1;
-  const customEnquiryMessage = `Hello Kavin Sirpi, I am interested in commissioning a cement relief sculpture similar to "${artwork.title}" (${artwork.category}). Could you please share more details?`;
 
   const lightboxContent = (
     <div
@@ -178,33 +176,20 @@ export default function ProjectLightbox({
         </div>
       </main>
 
-      {/* Bottom Area: Info + WhatsApp CTA + WhatsApp-Style Horizontal Thumbnail Strip */}
+      {/* Bottom Area: Artwork Info & Horizontal Thumbnail Strip */}
       <footer
         onClick={(e) => e.stopPropagation()}
         className="relative z-40 bg-[#0a0a0e]/95 border-t border-[#1c1a26] flex-shrink-0 pb-[env(safe-area-inset-bottom)]"
       >
-        {/* Artwork Info & WhatsApp Enquiry Row */}
+        {/* Artwork Info Row */}
         <div className="px-3.5 sm:px-6 pt-2.5 pb-2">
-          <div className="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-center sm:text-left">
-            <div className="min-w-0 max-w-full">
-              <p className="font-display text-sm sm:text-base md:text-lg text-[#fbf8f3] truncate">
-                {artwork.title}
-              </p>
-              <p className="text-[11px] sm:text-xs text-[#a89f90] truncate">
-                {artwork.dimensions ? `${artwork.dimensions} • ` : ''}Handcrafted In-Situ Cement Relief
-              </p>
-            </div>
-
-            <a
-              href={getWhatsAppUrl(customEnquiryMessage)}
-              target="_blank"
-              rel="noopener noreferrer"
-              style={{ backgroundColor: theme.accent }}
-              className="inline-flex items-center justify-center gap-2 hover:brightness-110 text-[#0b0b0e] font-semibold text-[11px] sm:text-xs tracking-[0.15em] uppercase px-4 py-2 sm:px-6 sm:py-2.5 rounded-full transition-all shadow-md flex-shrink-0"
-            >
-              <MessageCircle className="w-3.5 h-3.5 sm:w-4 sm:h-4 fill-[#0b0b0e]" />
-              <span>Enquire on WhatsApp</span>
-            </a>
+          <div className="max-w-5xl mx-auto flex flex-col items-center justify-center text-center">
+            <p className="font-display text-sm sm:text-base md:text-lg text-[#fbf8f3] truncate max-w-full">
+              {artwork.title}
+            </p>
+            <p className="text-[11px] sm:text-xs text-[#a89f90] truncate max-w-full">
+              {artwork.dimensions ? `${artwork.dimensions} • ` : ''}Handcrafted In-Situ Cement Relief
+            </p>
           </div>
         </div>
 
